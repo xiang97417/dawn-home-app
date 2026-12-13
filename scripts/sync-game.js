@@ -17,6 +17,14 @@ const config = read('config.js').replace(
 let three = read('vendor/three.module.js');
 let game = read('game.js');
 
+// Inlining guard: a stray closing tag inside a source file would end the
+// inline <style>/<script> early and dump the rest as visible page text
+// (this shipped once in 1.5.0: a lone </style> in style.css).
+if (/<\/style/i.test(css)) throw new Error('style.css contains </style> - would leak CSS as text when inlined');
+for (const [name, src] of [['config.js', config], ['game.js', game], ['three.module.js', three]]) {
+  if (/<\/script/i.test(src)) throw new Error(`${name} contains </script> - would break inlining`);
+}
+
 // three.module.js: single trailing `export { A, B, ... };` -> window.THREE
 const exportMatch = three.match(/export\s*\{([^}]+)\};?\s*$/);
 if (!exportMatch) throw new Error('three.module.js export block not found');
