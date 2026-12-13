@@ -28,6 +28,16 @@
       "eas": {
         "projectId": "0a0f2e62-38bd-4e41-957d-c43d1d798c43"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
+    ]
   }
 }
