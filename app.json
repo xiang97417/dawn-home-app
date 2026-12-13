@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "曙光家園",
+    "slug": "dawn-home",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "scheme": "dawnhome",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#14173F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.laotuo.dawnhome"
+    },
+    "android": {
+      "package": "com.laotuo.dawnhome",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14173F"
+      }
+    },
+    "owner": "0417",
+    "extra": {
+      "eas": {
+        "projectId": "0a0f2e62-38bd-4e41-957d-c43d1d798c43"
+      }
+    }
+  }
+}
