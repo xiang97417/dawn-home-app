@@ -1,0 +1,52 @@
+// Regenerate gameHtml.js from ../dawn-home (the standalone web game).
+// Everything is inlined so the APK plays offline; only co-op + account
+// cloud save talk to the standalone server (DAWN_HOME_CONFIG.serverUrl).
+// Usage: node scripts/sync-game.js
+const fs = require('fs');
+const path = require('path');
+
+const GAME_DIR = path.resolve(__dirname, '../../dawn-home');
+const SERVER_URL = process.env.DAWN_HOME_SERVER_URL || 'https://dawn-home.onrender.com';
+const read = (f) => fs.readFileSync(path.join(GAME_DIR, f), 'utf8');
+
+let html = read('index.html');
+const css = read('style.css');
+const config = read('config.js').replace(
+  /serverUrl:\s*''/,
+  `serverUrl: '${SERVER_URL}' /* standalone server: co-op + account cloud save */`);
+let three = read('vendor/three.module.js');
+let game = read('game.js');
+
+// three.module.js: single trailing `export { A, B, ... };` -> window.THREE
+const exportMatch = three.match(/export\s*\{([^}]+)\};?\s*$/);
+if (!exportMatch) throw new Error('three.module.js export block not found');
+three = three.slice(0, exportMatch.index)
+  + `window.THREE = {${exportMatch[1]}};\n`;
+
+// game.js: ES import -> the inlined global
+if (!/^import \* as THREE from 'three';/m.test(game)) {
+  throw new Error('game.js three import not found');
+}
+game = game.replace(/^import \* as THREE from 'three';/m, 'const THREE = window.THREE;');
+
+html = html
+  .replace(/<link rel="manifest"[^>]*>\n?/, '')
+  .replace(/<link rel="icon"[^>]*>\n?/, '')
+  .replace(/<link rel="apple-touch-icon"[^>]*>\n?/, '')
+  .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
+  .replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '')
+  .replace('<script src="config.js"></script>', () => `<script>${config}</script>`)
+  .replace('<script type="module" src="game.js"></script>',
+    () => `<script>${three}</script>\n<script>${game}</script>`);
+
+for (const needle of ['DAWN_HOME_CONFIG', 'window.THREE', 'const THREE = window.THREE;',
+  'accountUser', '/api/auth/', '/api/save']) {
+  if (!html.includes(needle)) throw new Error(`generated html missing: ${needle}`);
+}
+if (/<script[^>]+src=|<link[^>]+href="(?!data:)/.test(html)) {
+  throw new Error('generated html still references external files');
+}
+
+const out = path.resolve(__dirname, '../gameHtml.js');
+fs.writeFileSync(out, `export default ${JSON.stringify(html)};\n`);
+console.log(`gameHtml.js regenerated: ${(html.length / 1024).toFixed(0)} KB html, server ${SERVER_URL}`);
