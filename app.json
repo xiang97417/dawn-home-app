@@ -2,7 +2,7 @@
   "expo": {
     "name": "曙光家園",
     "slug": "dawn-home",
-    "version": "1.5.3",
+    "version": "1.6.0",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "scheme": "dawnhome",
