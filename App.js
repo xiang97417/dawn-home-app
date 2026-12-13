@@ -7,6 +7,10 @@ export default function App(){
     <WebView originWhitelist={['*']} source={{html:gameHtml, baseUrl:'https://localhost/'}}
       javaScriptEnabled domStorageEnabled allowFileAccess
       mediaPlaybackRequiresUserAction={false} setSupportMultipleWindows={false}
+      androidLayerType="hardware" androidHardwareAccelerationDisabled={false}
+      overScrollMode="never" nestedScrollEnabled={false}
+      setBuiltInZoomControls={false} setDisplayZoomControls={false}
+      textZoom={100} cacheEnabled
       style={styles.web}/></View>);
 }
 const styles=StyleSheet.create({root:{flex:1,backgroundColor:'#10142e'},web:{flex:1,backgroundColor:'transparent'}});
