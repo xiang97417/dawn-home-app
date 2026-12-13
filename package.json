@@ -9,15 +9,15 @@
     "sync-game": "node scripts/sync-game.js"
   },
   "dependencies": {
-    "expo": "~52.0.0",
+    "expo": "52.0.11",
     "react": "18.3.1",
     "react-native": "0.76.5",
     "react-native-webview": "13.12.5",
-    "expo-asset": "~11.0.5"
+    "expo-asset": "11.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
-    "babel-preset-expo": "~12.0.0"
+    "babel-preset-expo": "12.0.4"
   },
   "private": true
 }
